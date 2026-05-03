@@ -1,0 +1,39 @@
+# =============================================================================
+# .gitignore — paper-eda-cic-ids2017-pcap (LaTeX, IEEEtran)
+#
+# Princípio: artefatos transitórios da compilação LaTeX são regeneráveis
+# e não devem ir para o git. Apenas as fontes (.tex, .bib, .cls, figuras)
+# e a documentação são versionadas.
+# =============================================================================
+
+# --- Artefatos de compilação LaTeX ------------------------------------------
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.lof
+*.log
+*.lot
+*.out
+*.synctex.gz
+*.toc
+*.xdv
+*.nav
+*.snm
+*.vrb
+
+# --- PDF compilado ----------------------------------------------------------
+# O Overleaf reconstrói o PDF a partir das fontes a cada compilação.
+# Versionar o PDF gera ruído (binário, churn por timestamp, conflitos).
+# Se quiser publicar uma versão "release", use Releases do GitHub.
+*.pdf
+
+# --- Sistema / editores -----------------------------------------------------
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+.vscode/
+.idea/

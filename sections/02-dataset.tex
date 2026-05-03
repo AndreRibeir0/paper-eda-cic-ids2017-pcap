@@ -1,0 +1,61 @@
+\section{Dataset}
+\label{sec:dataset}
+
+\subsection{Arquivo principal}
+\label{subsec:arquivo-principal}
+
+O arquivo analisado é \texttt{Wednesday-workingHours.pcap}, parte do
+dataset CIC-IDS2017~\cite{cicids2017}. Os principais metadados
+foram obtidos com \texttt{capinfos} (Wireshark)~\cite{wireshark} e estão
+sumarizados a seguir:
+
+\begin{itemize}
+    \item Tamanho: aproximadamente 13~GB.
+    \item Número de pacotes: 13.788.878.
+    \item Janela temporal: 2017-07-05, das 08:42:42 às 17:10:19~(UTC),
+          aproximadamente 8h~28min.
+    \item Encapsulamento: Ethernet.
+    \item Formato: pcapng (gerado por \texttt{mergecap}).
+    \item Tamanho médio do pacote: aproximadamente 940~bytes.
+    \item Taxa média: cerca de 452~pacotes por segundo.
+\end{itemize}
+
+A integridade do arquivo é verificada por meio do MD5 oficial publicado
+pelo dataset (\texttt{a8c9cd0ea22e3df6acc1c5972f38f0bf}), comparado por
+\texttt{md5sum} após o download.
+
+\subsection{Por que o PCAP é a fonte primária}
+\label{subsec:pcap-fonte-primaria}
+
+O CIC-IDS2017 também disponibiliza arquivos CSV com \textit{features} já
+extraídas pela ferramenta CICFlowMeter, que agregam pacotes em fluxos e
+calculam dezenas de atributos por fluxo. Esses CSV são úteis para
+classificação supervisionada, mas representam decisões de processamento
+de uma ferramenta externa. Para uma análise exploratória centrada na
+observação direta dos pacotes, optou-se por trabalhar antes com o dado
+bruto.
+
+\subsection{Arquivo de referência (uso secundário)}
+\label{subsec:arquivo-referencia}
+
+O CSV pré-processado pela CICFlowMeter, correspondente ao mesmo dia, é
+mantido no projeto apenas como referência complementar e opcional. Ele
+não é fonte da análise e seu uso é controlado por uma chave de
+configuração no \textit{script} de processamento.
+
+\subsection{Limitações iniciais dos dados}
+\label{subsec:limitacoes-dados}
+
+\begin{itemize}
+    \item O PCAP cobre apenas um dia útil do dataset, de modo que
+          observações neste arquivo não se generalizam imediatamente
+          para outros dias.
+    \item A captura foi mesclada por \texttt{mergecap} e apresenta o
+          atributo \texttt{Strict time order: False}, indicando que a
+          ordem temporal pode conter pequenos desvios.
+    \item Por restrição de ambiente, a primeira execução foi realizada
+          em \textbf{modo amostra} (primeiros 100 mil pacotes), o que
+          reflete apenas o início do período capturado. Os resultados
+          aqui apresentados devem, portanto, ser lidos como
+          \textbf{preliminares}.
+\end{itemize}

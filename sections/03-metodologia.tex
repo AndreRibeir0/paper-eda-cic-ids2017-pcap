@@ -1,0 +1,91 @@
+\section{Metodologia}
+\label{sec:metodologia}
+
+\subsection{Visão geral do processo}
+\label{subsec:visao-geral}
+
+A pipeline de análise foi desenhada para trabalhar com um arquivo grande
+(aproximadamente 13~GB) sob restrições práticas de memória, sem nunca
+carregar o PCAP inteiro em memória do R.\footnote{O código-fonte
+completo da \textit{pipeline}, incluindo \textit{script} R, comandos
+de extração e arquivos \textit{sidecar} de procedência, está
+publicamente disponível em
+\url{https://github.com/AndreRibeir0/eda-cic-ids2017-pcap}~\cite{repoEdaCicIds2017}.}
+As etapas principais são:
+
+\begin{enumerate}
+    \item Posicionamento dos dados em \texttt{data/raw/}, após download
+          a partir da fonte oficial.
+    \item Inspeção inicial via \texttt{capinfos}, sem percorrer pacotes.
+    \item Extração controlada de campos do PCAP para um arquivo CSV
+          intermediário em \texttt{data/processed/}, executada por
+          \texttt{tshark} (preferencial) ou \texttt{tcpdump} (alternativa)
+          em subprocesso, via \texttt{system2()}.
+    \item Leitura do CSV intermediário com a função \texttt{fread}, do
+          pacote \texttt{data.table}~\cite{datatable}.
+    \item Estatísticas descritivas e agregações por protocolo, IP, porta,
+          tempo e tamanho.
+    \item Geração de figuras simples com o pacote
+          \texttt{ggplot2}~\cite{ggplot2}.
+    \item Salvamento de tabelas em \texttt{outputs/tables/} e figuras em
+          \texttt{outputs/figures/}, cada artefato acompanhado de um
+          arquivo \textit{sidecar} \texttt{.README.md} com sua
+          procedência.
+\end{enumerate}
+
+\subsection{Ferramentas}
+\label{subsec:ferramentas}
+
+\begin{itemize}
+    \item Linguagem R~\cite{rcore}, com os pacotes
+          \texttt{data.table}~\cite{datatable} e
+          \texttt{ggplot2}~\cite{ggplot2}.
+    \item \texttt{tshark} (Wireshark)~\cite{wireshark} ou
+          \texttt{tcpdump}~\cite{tcpdump} como mecanismo de extração no
+          PCAP, ambos executados em subprocesso.
+    \item \texttt{capinfos} (Wireshark) para metadados do PCAP.
+\end{itemize}
+
+\subsection{Comando de extração}
+\label{subsec:comando-extracao}
+
+Quando \texttt{tshark} está disponível, a extração principal utiliza o
+seguinte conjunto de campos:
+
+\begin{verbatim}
+tshark -r data/raw/<pcap> -n -T fields \
+  -e frame.number -e frame.time_epoch \
+  -e frame.len -e eth.src -e eth.dst \
+  -e ip.src -e ip.dst -e ip.proto \
+  -e tcp.srcport -e tcp.dstport \
+  -e udp.srcport -e udp.dstport \
+  -e tcp.flags -e _ws.col.Protocol \
+  -E header=y -E separator=, \
+  -E quote=d -E occurrence=f \
+  -c 100000 \
+  > data/processed/pcap_packet_sample.csv
+\end{verbatim}
+
+O parâmetro \texttt{-c 100000} corresponde ao modo \textit{sample}; em
+modo \textit{full}, o parâmetro é omitido.
+
+\subsection{Reprodutibilidade}
+\label{subsec:reprodutibilidade}
+
+A reprodutibilidade é tratada por meio de:
+
+\begin{itemize}
+    \item separação clara entre dados brutos
+          (\texttt{data/raw/}) e dados processados
+          (\texttt{data/processed/});
+    \item \textit{script} R único, com parâmetros explícitos no topo
+          (modo de execução, número máximo de pacotes, regeneração ou
+          reuso de arquivos intermediários);
+    \item caminhos relativos à raiz do projeto;
+    \item registro do MD5 oficial para verificação do PCAP;
+    \item arquivo \texttt{.README.md} \textit{sidecar} para cada
+          artefato gerado, descrevendo origem, comando para regerar e
+          a pergunta exploratória a que responde;
+    \item índice central de procedência em
+          \texttt{docs/file\_provenance.md}.
+\end{itemize}

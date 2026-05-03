@@ -1,0 +1,68 @@
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+
+% --- Pacotes ----------------------------------------------------------------
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[brazil]{babel}
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage{url}
+
+% Caminho-padrão para figuras
+\graphicspath{{figures/}}
+
+\begin{document}
+
+% --- Título -----------------------------------------------------------------
+\title{Análise Exploratória de Tráfego de Rede a partir de Arquivo PCAP do
+Dataset CIC-IDS2017}
+
+% --- Autoria ---------------------------------------------------------------
+\author{
+\IEEEauthorblockN{André Lucas Ribeiro}
+\IEEEauthorblockA{\textit{Mestrado em Computação Aplicada} \\
+\textit{Universidade do Vale do Itajaí} \\
+Itajaí, Brasil \\
+andre.8628840@edu.univali.br}
+}
+
+\maketitle
+
+% --- Resumo (PT-BR) --------------------------------------------------------
+\begin{abstract}
+Este trabalho apresenta uma análise exploratória de dados (EDA) sobre o
+tráfego de rede capturado no arquivo \textit{Wednesday-workingHours.pcap},
+parte do dataset público CIC-IDS2017. A análise utiliza o arquivo PCAP
+como fonte primária e descreve o tráfego em termos de distribuição
+temporal, protocolos predominantes, IPs e portas mais frequentes e
+tamanho dos pacotes. Não foram aplicados modelos preditivos, classificação
+automática de ataques ou técnicas de aprendizado de máquina; o foco é
+estritamente descritivo e reprodutível, voltado a um trabalho acadêmico
+inicial.
+\end{abstract}
+
+% --- Palavras-chave (PT-BR) ------------------------------------------------
+\begin{IEEEkeywords}
+análise exploratória de dados, CIC-IDS2017, tráfego de rede, PCAP,
+reprodutibilidade
+\end{IEEEkeywords}
+
+% --- Seções ----------------------------------------------------------------
+\input{sections/01-introducao}
+\input{sections/02-dataset}
+\input{sections/03-metodologia}
+\input{sections/04-resultados}
+\input{sections/05-discussao}
+\input{sections/06-conclusao}
+\input{sections/07-disponibilidade}
+
+% --- Referências (BibTeX) --------------------------------------------------
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\end{document}

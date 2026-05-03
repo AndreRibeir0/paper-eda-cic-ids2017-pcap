@@ -1,0 +1,28 @@
+\section{Introdução}
+\label{sec:introducao}
+
+A análise de tráfego de rede é um dos pontos de entrada mais comuns para
+estudos em segurança da informação. Mesmo sem aplicar modelos preditivos,
+a observação direta dos pacotes --- quantos são, quando foram capturados,
+quais protocolos carregam, entre quais hospedeiros circulam e qual o seu
+tamanho --- já permite construir um entendimento inicial do comportamento
+da rede.
+
+Este trabalho utiliza dados do \textit{CIC-IDS2017}~\cite{cicids2017},
+um conjunto de dados público publicado pelo \textit{Canadian Institute for
+Cybersecurity} (Universidade de New Brunswick), que disponibiliza tanto os
+arquivos PCAP originais quanto arquivos CSV já processados pela ferramenta
+CICFlowMeter. A escolha aqui foi trabalhar com o PCAP original como fonte
+primária e usar o CSV pré-processado, no máximo, como referência
+secundária.
+
+O foco do trabalho é exclusivamente \textbf{análise exploratória de dados}
+(EDA). Não há criação de modelos preditivos, não há classificação
+automática de pacotes em \textit{ataque} ou \textit{normal} e não há
+comparação entre algoritmos. O objetivo é descrever, de forma
+reprodutível, os dados que efetivamente foram observados.
+
+\textbf{Objetivo do trabalho:} descrever o tráfego de rede capturado em
+um dia útil do dataset CIC-IDS2017, organizando perguntas exploratórias,
+evidências visuais e limitações encontradas, de modo a servir como
+versão inicial reprodutível para análises posteriores.

@@ -1,0 +1,122 @@
+\section{Resultados Exploratórios}
+\label{sec:resultados}
+
+Esta seção apresenta os artefatos visuais e estatísticos produzidos pela
+\textit{pipeline} descrita na Seção~\ref{sec:metodologia}. Reforça-se que
+os resultados aqui mostrados foram obtidos em \textbf{modo amostra}
+(primeiros 100 mil pacotes), de modo que cobrem aproximadamente os
+primeiros minutos do período capturado e \textbf{não representam o dia
+completo}. Interpretações conclusivas demandam re-execução em modo
+\textit{full}.
+
+\subsection{Distribuição temporal do tráfego}
+\label{subsec:distribuicao-temporal}
+
+A Fig.~\ref{fig:packets-time} apresenta o número de pacotes agregado em
+\textit{bins} de 60~segundos, e a Fig.~\ref{fig:bytes-time} mostra a
+mesma agregação em bytes. As duas figuras têm como objetivo permitir
+identificar visualmente períodos de maior ou menor atividade.
+
+\begin{figure}[htbp]
+\centerline{\includegraphics[width=\columnwidth]{packets_over_time.png}}
+\caption{Volume de pacotes por \textit{bin} de 60~segundos (modo amostra).}
+\label{fig:packets-time}
+\end{figure}
+
+\begin{figure}[htbp]
+\centerline{\includegraphics[width=\columnwidth]{bytes_over_time.png}}
+\caption{Volume de bytes trafegados por \textit{bin} de 60~segundos
+(modo amostra).}
+\label{fig:bytes-time}
+\end{figure}
+
+% TODO: descrever, sem conclusões fortes, como as duas séries se
+% comportam ao longo da janela amostrada e se elas se acompanham ou
+% divergem em algum momento.
+
+\subsection{Protocolos predominantes}
+\label{subsec:protocolos}
+
+A Fig.~\ref{fig:protocols} resume a contagem de pacotes por protocolo
+identificado na amostra. Cabe registrar que, quando a extração ocorre
+pelo \textit{fallback} via \texttt{tcpdump}, somente pacotes TCP e UDP
+são capturados; protocolos como ARP e ICMP ficam de fora desse recorte.
+
+\begin{figure}[htbp]
+\centerline{\includegraphics[width=\columnwidth]{protocols_top.png}}
+\caption{Pacotes por protocolo na amostra analisada.}
+\label{fig:protocols}
+\end{figure}
+
+% TODO: comentar a participação relativa dos protocolos observados,
+% sem extrapolar para o dia completo.
+
+\subsection{Distribuição do tamanho dos pacotes}
+\label{subsec:tamanho-pacotes}
+
+A Fig.~\ref{fig:packet-size-hist} apresenta o histograma da variável
+\texttt{frame.len}, e a Tabela~\ref{tab:packet-size-summary} sumariza
+estatísticas descritivas correspondentes.
+
+\begin{figure}[htbp]
+\centerline{\includegraphics[width=\columnwidth]{packet_size_histogram.png}}
+\caption{Histograma do tamanho dos pacotes (\texttt{frame.len}, em bytes).}
+\label{fig:packet-size-hist}
+\end{figure}
+
+\begin{table}[htbp]
+\caption{Estatísticas descritivas do tamanho dos pacotes (em \textit{bytes})
+na amostra analisada.}
+\label{tab:packet-size-summary}
+\begin{center}
+\begin{tabular}{@{}lr@{}}
+\toprule
+\textbf{Métrica} & \textbf{Bytes} \\
+\midrule
+mínimo                 & 0       \\
+1.\textsuperscript{o} quartil (p25) & 0       \\
+mediana                & 1.460   \\
+média                  & 1.148   \\
+3.\textsuperscript{o} quartil (p75) & 1.460   \\
+percentil 95           & 2.920   \\
+máximo                 & 24.820  \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{table}
+
+% TODO: comentar a presença de pacotes com len = 0 (provavelmente ACKs
+% TCP) e a concentração em torno do MTU típico (~1460 bytes).
+
+\subsection{IPs e portas mais frequentes}
+\label{subsec:ips-portas}
+
+As Figs.~\ref{fig:top-src} e \ref{fig:top-dst} mostram, respectivamente,
+os IPs mais frequentes como origem e como destino. A
+Fig.~\ref{fig:top-ports} apresenta as portas de destino mais frequentes.
+
+\begin{figure}[htbp]
+\centerline{\includegraphics[width=\columnwidth]{top_src_ips.png}}
+\caption{IPs mais frequentes como origem (modo amostra).}
+\label{fig:top-src}
+\end{figure}
+
+\begin{figure}[htbp]
+\centerline{\includegraphics[width=\columnwidth]{top_dst_ips.png}}
+\caption{IPs mais frequentes como destino (modo amostra).}
+\label{fig:top-dst}
+\end{figure}
+
+\begin{figure}[htbp]
+\centerline{\includegraphics[width=\columnwidth]{top_dst_ports.png}}
+\caption{Portas de destino mais frequentes (modo amostra).}
+\label{fig:top-ports}
+\end{figure}
+
+% TODO: comentar se o tráfego concentra-se em poucos hosts (cauda longa)
+% e se as portas mais frequentes correspondem a serviços conhecidos
+% (80, 443, 53, etc.).
+
+% TODO (futuro): adicionar tabela com os top IPs e portas extraídos de
+% outputs/tables/ip_summary.csv e outputs/tables/port_summary.csv quando
+% as interpretações estiverem prontas.

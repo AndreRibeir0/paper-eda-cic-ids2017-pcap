@@ -1,0 +1,34 @@
+\section{Conclusão}
+\label{sec:conclusao}
+
+Este trabalho apresentou uma versão inicial de análise exploratória de
+tráfego de rede sobre o arquivo \texttt{Wednesday-workingHours.pcap} do
+dataset CIC-IDS2017, com foco em descrição honesta das observações,
+reprodutibilidade e organização do projeto.
+
+A escolha metodológica de utilizar o PCAP como fonte primária --- e não
+o CSV pré-processado pela ferramenta CICFlowMeter --- preserva a
+possibilidade de inspecionar o tráfego no nível dos pacotes e mantém o
+trabalho independente de decisões externas de processamento. A pipeline
+foi desenhada para operar com restrições reais de memória, delegando o
+trabalho pesado para utilitários de linha de comando e mantendo o R
+restrito a arquivos intermediários menores.
+
+Como próximos passos, sem extrapolar para fora do escopo de EDA,
+identificam-se:
+
+\begin{itemize}
+    \item executar a \textit{pipeline} em modo \textit{full}, em
+          ambiente estável, e atualizar as figuras e tabelas;
+    \item completar as interpretações marcadas como \texttt{TODO} na
+          Seção~\ref{sec:resultados}, descrevendo o que cada gráfico
+          mostra sem afirmar resultados não observados;
+    \item discutir, em uma seção opcional, como o nível de agregação do
+          CSV pré-processado (fluxos) difere do nível de pacote
+          adotado neste trabalho, mantendo essa comparação como
+          complementar.
+\end{itemize}
+
+Este documento, em sua versão atual, deve ser lido como ponto de partida
+para uma análise descritiva que poderá ser refinada em iterações
+posteriores, não como conjunto fechado de conclusões.

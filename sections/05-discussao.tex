@@ -1,0 +1,50 @@
+\section{Discussão}
+\label{sec:discussao}
+
+A análise exploratória conduzida permite descrever, em primeira
+aproximação, características gerais do tráfego de rede observado em uma
+fração inicial do dia capturado. O foco descritivo é deliberado: o
+trabalho não classifica pacotes em categorias de ataque nem aplica
+modelos preditivos, mantendo-se exclusivamente no nível da observação.
+
+\subsection{Limitações da análise}
+\label{subsec:limitacoes-analise}
+
+\begin{itemize}
+    \item \textbf{Escopo amostral.} Os resultados da
+          Seção~\ref{sec:resultados} foram produzidos a partir de uma
+          execução em modo \textit{sample} (100~mil pacotes iniciais), o
+          que cobre apenas os primeiros minutos da captura. Padrões de
+          horário comercial e variações ao longo do dia não podem ser
+          confirmados a partir dessa amostra.
+    \item \textbf{Limitação de protocolo no \textit{fallback}.} Quando
+          a extração ocorre via \texttt{tcpdump} (ausência local de
+          \texttt{tshark}), somente pacotes TCP e UDP são considerados,
+          omitindo ARP, ICMP e outros. A análise de protocolos
+          predominantes deve ser interpretada à luz dessa filtragem.
+    \item \textbf{Captura mesclada.} O atributo
+          \texttt{Strict time order: False} reportado pelo
+          \texttt{capinfos} indica que a ordem temporal pode apresentar
+          pequenos desvios decorrentes do uso de \texttt{mergecap} na
+          construção do PCAP.
+    \item \textbf{EDA não é detecção.} Este trabalho não rotula pacotes
+          ou fluxos como ataque ou tráfego legítimo. Qualquer
+          classificação demandaria uma etapa adicional, fora do escopo.
+\end{itemize}
+
+\subsection{Limitações práticas do ambiente}
+\label{subsec:limitacoes-ambiente}
+
+A execução foi realizada em ambiente Linux com R sob o ambiente
+Positron. O tamanho do PCAP (aproximadamente 13~GB) impõe que o arquivo
+nunca seja carregado integralmente em memória; o R atua apenas sobre
+arquivos intermediários muito menores, enquanto a extração propriamente
+dita é delegada a um subprocesso de \texttt{tshark} ou \texttt{tcpdump}.
+Observou-se, ainda, que execuções repetidas na mesma sessão do Positron
+podem comprometer a estabilidade do ambiente; o \textit{script} foi
+escrito de modo a permitir reuso de arquivos intermediários e a tornar
+explícita a recomendação de reinício do ambiente entre execuções
+custosas.
+
+% TODO: ampliar esta seção após execução em modo full, comentando se
+% as observações descritivas se mantêm ou mudam.
